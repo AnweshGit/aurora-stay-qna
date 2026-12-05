@@ -1,54 +1,57 @@
 # AuroraStay Hotels Policy Assistant
 
-This project is the full-code PGP AI/ML final project submission. It builds and
-evaluates a retrieval-augmented generation (RAG) system over four AuroraStay
-policy documents, then packages the pipeline behind a Flask API and Streamlit UI.
+AuroraStay is a retrieval-augmented generation (RAG) application for answering
+hotel-policy questions from an approved policy knowledge base. The repository
+contains the deployable Flask API, Streamlit interface, and serialized 208-vector
+FAISS index produced by the evaluated project notebook.
 
-## Submission deliverable
+## Architecture
 
-The Great Learning submission is the executed HTML export of
-`AuroraStay_Final_Project.ipynb`. The notebook covers every rubric section:
+- `backend/` loads the FAISS index, performs hybrid semantic/lexical retrieval,
+  and generates answers constrained to the retrieved policy evidence.
+- `frontend/` provides the staff-facing Streamlit interface.
+- `docker-compose.yml` builds and connects both services.
+- `.env.example` documents the required environment variables without storing
+  any credential.
 
-1. document loading and structure review;
-2. token-aware chunking, embeddings, hybrid FAISS/lexical retrieval, and grounded generation;
-3. DeepEval faithfulness, contextual recall, contextual precision, and answer
-   relevancy on evaluation and held-out test sets;
-4. serialized vector database, Flask backend, dependencies, and Dockerfile;
-5. Streamlit frontend, dependencies, and Dockerfile;
-6. hosted inference examples with answers and retrieved evidence; and
-7. business insights, confidence routing, and recommendations.
+## Configuration
 
-## Credentials
+Copy `.env.example` to `.env` and replace the placeholder locally:
 
-Copy `config.example.json` to `config.json` and enter an OpenAI-compatible API
-key and base URL. A GitHub token may be added to the optional `GITHUB_TOKEN`
-field for the notebook's repository-upload section. `config.json` is ignored by Git
-and must never be committed.
-The same values can instead be supplied as `OPENAI_API_KEY` and
-`OPENAI_API_BASE` environment variables.
-
-## Local notebook setup
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-notebook.txt
-.\.venv\Scripts\python.exe -m ipykernel install --user --name aurorastay-rag
+```text
+OPENAI_API_KEY=replace_with_your_openai_api_key
+OPENAI_API_BASE=https://api.openai.com/v1
 ```
 
-Run `AuroraStay_Final_Project.ipynb` from top to bottom with the
-`aurorastay-rag` kernel, verify that every output is visible and error-free, and
-export it to HTML.
+`.env` is ignored by Git. Never commit API keys or other credentials. In GitHub
+Codespaces, add the same names as Codespaces secrets instead of creating `.env`.
 
-## Container deployment
+## Run with Docker Compose
 
-After the notebook creates `backend/faiss_index`, set the two environment
-variables and run:
-
-```powershell
+```bash
 docker compose up --build
 ```
 
-The Flask API is exposed on port `7860`; the Streamlit UI is exposed on port
-`8501`. In GitHub Codespaces, make both forwarded ports public before running
-the notebook's hosted inference cells.
+The services are then available at:
+
+- Flask API: `http://localhost:7860`
+- Streamlit UI: `http://localhost:8501`
+
+Useful API routes are:
+
+- `GET /health`
+- `POST /v1/relevant_chunks`
+- `POST /v1/answer`
+- `POST /v1/answer_with_relevant_chunks`
+
+Example request:
+
+```bash
+curl -X POST http://localhost:7860/v1/answer_with_relevant_chunks \
+  -H "Content-Type: application/json" \
+  -d '{"query":"What is the pet fee at ASH-MIA Brickell?","k":4}'
+```
+
+For GitHub Codespaces deployment, make forwarded ports `7860` and `8501`
+public before using their URLs outside the Codespace.
 
