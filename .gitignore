@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+config.json
+.deepeval/
+.hf_cache/
+.ipython/
+.jupyter/
+evaluation_metrics.csv
+test_metrics.csv
+evaluation_generation_cache.json
+test_generation_cache.json
+evaluation_generation_cache_k4.json
+test_generation_cache_k4.json
+

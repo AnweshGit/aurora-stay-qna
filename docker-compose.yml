@@ -1,0 +1,18 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_API_BASE: ${OPENAI_API_BASE:-https://api.openai.com/v1}
+    ports:
+      - "7860:7860"
+
+  frontend:
+    build: ./frontend
+    environment:
+      BACKEND_URL: http://backend:7860
+    depends_on:
+      - backend
+    ports:
+      - "8501:8501"
+
