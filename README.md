@@ -2,7 +2,7 @@
 
 AuroraStay is a retrieval-augmented generation (RAG) application for answering
 hotel-policy questions from an approved policy knowledge base. The repository
-contains the deployable Flask API, Streamlit interface, and serialized 208-vector
+contains the deployable Flask API, Streamlit interface, and serialized 329-vector
 FAISS index produced by the evaluated project notebook.
 
 ## Architecture
