@@ -14,4 +14,5 @@ evaluation_generation_cache.json
 test_generation_cache.json
 evaluation_generation_cache_k4.json
 test_generation_cache_k4.json
+*_generation_cache*.json
 
